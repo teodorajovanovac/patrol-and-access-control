@@ -24,7 +24,31 @@ frontend/   React (Vite) klijentska aplikacija
 docs/       Programski zahtev, konceptualni UML model, slučajevi korišćenja
 ```
 
-## Pokretanje — priprema baze
+## Pokretanje preko Docker-a (najjednostavnije)
+
+Potreban je samo [Docker Desktop](https://www.docker.com/products/docker-desktop/). Java, Maven, Node i MySQL **nisu** potrebni.
+
+```
+docker compose up -d --build
+```
+
+Prvo pokretanje traje nekoliko minuta (preuzimanje i build). Zatim:
+
+- Aplikacija: **http://localhost:3000**
+- Swagger UI: http://localhost:3000/swagger-ui.html
+- Početni admin nalog: `admin@buildingaccess.com` / `admin123`
+
+Pokreću se tri kontejnera: `db` (MySQL 8.4, podaci se čuvaju u Docker volume-u `db-data`), `backend` (Spring Boot) i `frontend` (nginx koji servira React i prosleđuje `/api` ka backend-u).
+
+Opciona podešavanja (npr. mejl kredencijali za slanje propusnica gostima, portovi): kopirati `.env.example` u `.env` i popuniti. Bez toga aplikacija radi normalno, samo se mejlovi ne šalju.
+
+```
+docker compose logs -f backend   # logovi
+docker compose down              # zaustavljanje (podaci ostaju)
+docker compose down -v           # zaustavljanje + brisanje baze
+```
+
+## Ručno pokretanje — priprema baze
 
 1. Instaliraj i pokreni MySQL lokalno (podrazumevani port `3306`).
 2. Nije potrebno ručno praviti bazu ni tabele — pri startu backend-a se baza `building_access_control` automatski kreira (`createDatabaseIfNotExist=true`), a Hibernate (`ddl-auto: update`) sam generiše/ažurira šemu prema entitetima.
