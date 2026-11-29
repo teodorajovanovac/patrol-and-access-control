@@ -38,6 +38,8 @@ Prvo pokretanje traje nekoliko minuta (preuzimanje i build). Zatim:
 - Swagger UI: http://localhost:3000/swagger-ui.html
 - Početni admin nalog: `admin@buildingaccess.com` / `admin123`
 
+Baza se pri prvom pokretanju automatski popunjava test podacima (zgrade, stanovi, korisnici, propusnice, evidencija) iz `db/init/01-seed.sql`. Ako baza već postoji, ništa se ne menja; za ponovno učitavanje početnih podataka: `docker compose down -v` pa `docker compose up -d`.
+
 Pokreću se tri kontejnera: `db` (MySQL 8.4, podaci se čuvaju u Docker volume-u `db-data`), `backend` (Spring Boot) i `frontend` (nginx koji servira React i prosleđuje `/api` ka backend-u).
 
 Opciona podešavanja (npr. mejl kredencijali za slanje propusnica gostima, portovi): kopirati `.env.example` u `.env` i popuniti. Bez toga aplikacija radi normalno, samo se mejlovi ne šalju.
